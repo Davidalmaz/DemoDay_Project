@@ -14,28 +14,28 @@ function TeamSection() {
   const team: TeamMember[] = [
     {
       id: 1,
-      name: 'Nombre del Miembro 1',
-      role: 'Data Analyst',
-      bio: 'Especialista en análisis de datos y visualización. Apasionado por transformar información en decisiones.',
-      imageUrl: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=800',
-      linkedin: '#',
-      github: '#'
+      name: 'David B. Almandoz',
+      role: 'Analytics Engineer',
+      bio: 'Arquitecto de pipelines y modelos de datos escalables para el análisis y la automatización.',
+      imageUrl: '/team/member1.jpg',
+      linkedin: 'https://www.linkedin.com/in/davidalmandoz',
+      github: 'https://github.com/Davidalmaz'
     },
     {
       id: 2,
-      name: 'Nombre del Miembro 2',
-      role: 'Data Scientist',
-      bio: 'Experto en machine learning y modelado predictivo. Especializado en soluciones escalables.',
-      imageUrl: 'https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=800',
-      linkedin: '#',
+      name: 'Micaela Sanz',
+      role: 'Business Analyst',
+      bio: 'Experta en decisiones estratégicas y optimización de procesos basadas en datos.',
+      imageUrl: '/team/member2.jpg',
+      linkedin: 'https://www.linkedin.com/in/micaela-sans/',
       github: '#'
     },
     {
       id: 3,
-      name: 'Nombre del Miembro 3',
-      role: 'Data Engineer',
-      bio: 'Arquitecto de pipelines de datos. Especializado en ETL y optimización de bases de datos.',
-      imageUrl: 'https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?auto=compress&cs=tinysrgb&w=800',
+      name: 'Dario La Grutta',
+      role: 'Data Analyst',
+      bio: 'Especialista en análisis e interpretación de datos para generar insights accionables.',
+      imageUrl: '/team/member3.jpg',
       linkedin: '#',
       github: '#'
     }
@@ -53,47 +53,38 @@ function TeamSection() {
         </p>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-8">
+      <div className="grid md:grid-cols-3 gap-10">
         {team.map((member) => (
-          <div
-            key={member.id}
-            className="bg-gradient-to-br from-slate-800 to-slate-700/50 rounded-xl overflow-hidden border border-slate-700/50 hover:border-blue-400/50 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/10"
-          >
-            <div className="h-72 overflow-hidden bg-gradient-to-br from-blue-500/10 to-slate-600/10">
-              <img
-                src={member.imageUrl}
-                alt={member.name}
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            <div className="p-6">
-              <h3 className="text-xl font-bold text-gray-100 mb-1">{member.name}</h3>
-              <p className="text-blue-400 text-sm font-semibold mb-3">{member.role}</p>
-              <p className="text-gray-300 text-sm leading-relaxed mb-4">{member.bio}</p>
-
-              <div className="flex gap-4">
-                {member.linkedin && (
-                  <a
-                    href={member.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-400 hover:text-blue-400 transition-colors"
-                  >
-                    LinkedIn
-                  </a>
-                )}
-                {member.github && (
-                  <a
-                    href={member.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-400 hover:text-blue-400 transition-colors"
-                  >
-                    GitHub
-                  </a>
-                )}
-              </div>
+          <div key={member.id} className="flex flex-col items-center text-center">
+            <img
+              src={member.imageUrl}
+              alt={member.name}
+              className="w-32 h-32 rounded-full object-cover ring-2 ring-slate-700/60 shadow-lg shadow-blue-500/10"
+            />
+            <h3 className="mt-5 text-xl font-bold text-gray-100">{member.name}</h3>
+            <p className="text-blue-400 text-sm font-semibold">{member.role}</p>
+            <p className="mt-3 text-gray-300 text-sm leading-relaxed max-w-sm">{member.bio}</p>
+            <div className="mt-4 flex gap-4">
+              {member.linkedin && (
+                <a
+                  href={member.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-blue-400 transition-colors"
+                >
+                  LinkedIn
+                </a>
+              )}
+              {member.github && (
+                <a
+                  href={member.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-blue-400 transition-colors"
+                >
+                  GitHub
+                </a>
+              )}
             </div>
           </div>
         ))}
